@@ -14,6 +14,8 @@ copilot --agent build-engineer
 
 У сесії попроси виконати `init`. Інструкції з командами та локальною перевіркою наведено в [docs/usage.md](docs/usage.md); архітектура — у [docs/architecture.md](docs/architecture.md).
 
+Команди для неінтерактивного запуску наведено в розділі [Запуск через GitHub Copilot CLI](docs/usage.md#запуск-через-github-copilot-cli).
+
 ## Структура проєкту
 
 - `src/` — програма `hello` і функція `ki403::add`.
