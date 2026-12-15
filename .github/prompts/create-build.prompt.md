@@ -19,7 +19,18 @@ description: Налаштувати CMake, GoogleTest, CTest і локальні
 
 # Перевірка
 
-Виконай `cmake -S . -B build -DCMAKE_BUILD_TYPE=Release`, `cmake --build build --config Release`, `ctest --test-dir build -C Release --output-on-failure`, потім запусти правильний для ОС шлях до `hello` і перевір вивід `Hello World`.
+Запускай кожну команду перевірки окремо, як простий виклик, і перевіряй код завершення кожної команди окремо. Не об'єднуй команди через `;`, `&&`, `|` або PowerShell `if/exit`. На Windows виконай застосовні команди окремими викликами:
+
+```text
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build --config Release
+ctest --test-dir build -C Release --output-on-failure
+.\build\Release\hello.exe
+cmd.exe /c .\ci.bat
+bash ci.sh
+```
+
+Для перевірки програми переконайся, що вивід дорівнює `Hello World`.
 
 # Помилка
 
