@@ -35,7 +35,7 @@
 3. `ctest --test-dir build -C Release --output-on-failure`
 4. Запуск зібраного `hello` та перевірка, що вивід дорівнює `Hello World`.
 
-`ci.sh` запускає `build/hello` на Linux/macOS і `build/Release/hello.exe`, якщо запускається з Git Bash із генератором Visual Studio. `ci.bat` запускає `build\Release\hello.exe` на Windows з генератором Visual Studio. Скрипти мають працювати з кореня репозиторію; повідомляй зрозумілий збій, не маскуй його успішним кодом.
+`ci.sh` запускає `build/hello` на Linux/macOS і `build/Release/hello.exe`, якщо запускається з Git Bash із генератором Visual Studio. `ci.bat` запускає `build\Release\hello.exe` на Windows із багатоконфігураційним генератором Visual Studio; не фіксуй версію генератора чи архітектуру в скрипті — нехай CMake вибирає доступну Visual Studio. Скрипти мають працювати з кореня репозиторію; повідомляй зрозумілий збій, не маскуй його успішним кодом.
 
 ## Перевірки
 
@@ -51,6 +51,7 @@
 - `ctest --test-dir build -C Release --output-on-failure` завершується успішно.
 - Запуск відповідного для ОС виконуваного файла друкує рівно `Hello World`.
 - На Windows враховано шлях `build/Release/hello.exe`, на Linux/macOS — `build/hello`.
+- У `ci.bat` перевіряй код завершення `hello.exe` окремо від зчитування його виводу.
 - Повторне застосування не дублює цілі CMake і кроки скриптів.
 
 ## Приклад входу
