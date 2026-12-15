@@ -2,9 +2,7 @@
 
 **Студент:** Хім'як Максим Ігорович · **Група:** КІ-403 · **№ у списку:** 19 · **Варіант:** 1
 
-Цей репозиторій містить конфігурацію AI-агента GitHub Copilot у ролі Build Engineer. Агент призначений для генерації проєкту `hello` на C++17 із CMake 3.20+, бібліотечною функцією `ki403::add`, тестом GoogleTest `BasicAddition`, запуском тестів через CTest і CI для Windows, Linux та macOS.
-
-На цьому етапі створено лише manifest агента, skills, prompt-команди й документацію. Код програми, `CMakeLists.txt`, тести, CI-скрипти та workflow будуть згенеровані агентом під час `init`.
+Цей репозиторій містить навчальний проєкт `hello` на C++17 із бібліотечною функцією `ki403::add`, тестом GoogleTest `BasicAddition`, запуском тестів через CTest і CI для Windows, Linux та macOS. До репозиторію також входить конфігурація AI-агента GitHub Copilot у ролі Build Engineer.
 
 ## Запуск агента
 
@@ -15,3 +13,18 @@ copilot --agent build-engineer
 ```
 
 У сесії попроси виконати `init`. Інструкції з командами та локальною перевіркою наведено в [docs/usage.md](docs/usage.md); архітектура — у [docs/architecture.md](docs/architecture.md).
+
+## Структура проєкту
+
+- `src/` — програма `hello` і функція `ki403::add`.
+- `tests/` — модульні тести.
+- `docs/` — документація агента та проєкту.
+
+## Складання і тестування
+
+```powershell
+cmake -S . -B build -G "Visual Studio 17 2022" -A x64
+cmake --build build --config Release
+ctest --test-dir build -C Release --output-on-failure
+.\build\Release\hello.exe
+```
