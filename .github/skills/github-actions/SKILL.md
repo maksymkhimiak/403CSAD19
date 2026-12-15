@@ -14,9 +14,11 @@
 
 - тригер `push` і `pull_request` для гілок `develop` та `master`;
 - одна job зі стратегією matrix, де `os` містить рівно вказані три runners;
+- встанови `strategy.fail-fast: false`, щоб збій одного runner не скасовував інші;
 - кроки checkout, запуск скрипта та завантаження виконуваного файла як artifact;
 - запускай на кожній ОС тільки готовий скрипт (`ci.sh` на Ubuntu/macOS, `ci.bat` на Windows); не дублюй команди CMake або CTest у YAML;
-- додай `actions/upload-artifact@v4`; шлях має враховувати `build/hello` для Linux/macOS і `build/Release/hello.exe` для Windows, а відсутність файла артефакту має завершувати крок помилкою.
+- використовуй актуальні мажорні версії офіційних actions: `actions/checkout@v7` і `actions/upload-artifact@v7`; перевіряй анотації job на попередження про застарілість actions;
+- шлях артефакту має враховувати `build/hello` для Linux/macOS і `build/Release/hello.exe` для Windows, а відсутність файла артефакту має завершувати крок помилкою.
 
 Застосовуй ідемпотентно: перевіряй наявні job, тригери, matrix і кроки перед редагуванням, не додавай дублікати та не видаляй інші несуміжні job.
 

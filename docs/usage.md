@@ -18,6 +18,24 @@ copilot --agent build-engineer -p "Виконай init для цього C++-п�
 
 > Prompt-файли в `.github/prompts/*.prompt.md` визначені як окремі повторно використовувані команди для Copilot-поверхонь, що підтримують цей формат. Copilot CLI версії 1.0.127 не читає VS Code prompt-файли `.github/prompts/*.prompt.md` як slash-команди; у CLI використовуйте manifest агента та передавайте `init` звичайним текстовим запитом.
 
+## Запуск через GitHub Copilot CLI
+
+З кореня репозиторію запусти потрібну команду в PowerShell.
+
+Оркестратор `init`:
+
+```powershell
+copilot --agent build-engineer -p 'Виконай init з .github/prompts/init.prompt.md для проєкту hello, простір імен ki403' --allow-tool write --allow-tool 'shell(cmake:*)' --allow-tool 'shell(ctest:*)' --allow-tool 'shell(bash:*)' --allow-tool 'shell(cmd.exe:*)' --deny-tool 'shell(git push)' --deny-tool 'shell(git commit)' --deny-tool 'shell(rm)' --deny-tool 'shell(Remove-Item)'
+```
+
+Перевірка `check`:
+
+```powershell
+copilot --agent build-engineer -p 'Виконай check з .github/prompts/check.prompt.md' --allow-tool write --allow-tool 'shell(cmake:*)' --allow-tool 'shell(ctest:*)' --allow-tool 'shell(bash:*)' --allow-tool 'shell(cmd.exe:*)' --deny-tool 'shell(git push)' --deny-tool 'shell(git commit)' --deny-tool 'shell(rm)' --deny-tool 'shell(Remove-Item)'
+```
+
+`--allow-tool` надає потрібні дозволи на запис і запуск інструментів збірки та перевірки; `--deny-tool` явно забороняє push, commit і видалення файлів. Агент сам не виконує ці заборонені дії, а заборона має пріоритет над дозволом. Без інтерактивного підтвердження окрема команда `cmake` з аргументом `-D` відхиляється, тому збірка перевіряється через `ci.bat` і `ci.sh`.
+
 ## Локальна перевірка на Windows
 
 Перед запуском перевір наявність CMake 3.20+, Git і компілятора C++ із підтримкою C++17. Для цього варіанта використовуй CMake generator Visual Studio 2022. Не встановлюй інструменти без потреби/запиту.
